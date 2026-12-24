@@ -70,6 +70,13 @@ body.modo-ficha .ficha-fondo.con-imagen {
 .flecha-pe img { position: absolute; display: block; }
 .flecha-pe-dibujo { left: 0; top: 8px; width: 63px; height: 74px; }
 .flecha-pe-letras { left: 53px; top: 14px; width: 53px; height: 52px; }
+.creditos {
+  color: var(--c-suave);
+  font-size: 9.5px;
+  text-align: center;
+  opacity: .6;
+}
+.creditos a { color: inherit; }
 .firma {
   align-self: flex-end;
   max-width: 100%;
@@ -306,7 +313,7 @@ body.modo-ficha .ficha-fondo.con-imagen {
   color: var(--c-rareza);
   box-shadow: inset 0 0 10px color-mix(in srgb, var(--c-rareza) 25%, transparent);
 }
-.ranura-icono svg, .ranura-icono img { width: 22px; height: 22px; object-fit: contain; }
+.ranura-icono svg, .ranura-icono img { width: 27px; height: 27px; object-fit: contain; }
 .ranura-texto { display: flex; flex-direction: column; min-width: 0; }
 .ranura-texto em {
   color: var(--c-suave);
@@ -366,7 +373,7 @@ body.modo-ficha .ficha-fondo.con-imagen {
   transition: box-shadow .15s, border-color .15s, filter .15s, opacity .15s;
 }
 .celda-icono { display: grid; place-items: center; height: 30px; }
-.celda-icono svg, .celda-icono img { width: 26px; height: 26px; object-fit: contain; }
+.celda-icono svg, .celda-icono img { width: 30px; height: 30px; object-fit: contain; }
 .celda-nombre {
   display: -webkit-box;
   width: 100%;
@@ -444,7 +451,7 @@ body.modo-ficha .ficha-fondo.con-imagen {
   background: color-mix(in srgb, var(--c-rareza) 16%, rgba(0, 0, 0, .35));
   color: var(--c-rareza);
 }
-.carta-icono svg, .carta-icono img { width: 34px; height: 34px; object-fit: contain; }
+.carta-icono svg, .carta-icono img { width: 42px; height: 42px; object-fit: contain; }
 .carta h3 { font-family: var(--f-titulo); font-size: 24px; font-weight: 700; line-height: 1.05; }
 .carta-cant { color: var(--c-acento2); font-family: var(--f-cuerpo); font-size: 14px; }
 .carta-meta { margin-top: 4px; color: var(--c-rareza); font-size: 10px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
@@ -483,7 +490,7 @@ body.modo-ficha .ficha-fondo.con-imagen {
   .equipo { grid-template-columns: minmax(0, 1fr) 50px minmax(0, 1fr); gap: 5px; }
   .ranura { gap: 5px; min-height: 44px; padding: 4px 5px; }
   .ranura-icono { width: 30px; height: 30px; }
-  .ranura-icono svg, .ranura-icono img { width: 18px; height: 18px; }
+  .ranura-icono svg, .ranura-icono img { width: 22px; height: 22px; }
   .ranura-texto em { font-size: 7.5px; letter-spacing: .06em; }
   .ranura-texto b { font-size: 12.5px; }
   .rejilla { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; padding: 6px; }

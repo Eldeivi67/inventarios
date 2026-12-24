@@ -313,58 +313,168 @@
     return `<div class="adorno" style="${esc(s.join(";"))}"><div class="adorno-giro${a.girar ? " gira" : ""}"${giro}>${dentro}</div></div>`;
   }
 
-  const ICONOS = {
-    espada: '<path d="M4 4h3.5L18 14.5 14.5 18 4 7.5z"/><path d="M12.5 20.5l8-8"/><path d="M16.5 16.5 20.5 20.5"/>',
-    hacha: '<path d="M5 21 16.5 6"/><path d="M13.5 3.5c3-1.6 7.3.4 7.8 5-2.6-.4-4.6.1-6.2 1.6z"/>',
-    arco: '<g transform="rotate(-45 12 12)"><path d="M8 2.5c6 2.5 8.5 6 8.5 9.5s-2.5 7-8.5 9.5"/><path d="M8 2.5 5 12l3 9.5"/><path d="M3 12h18M18.5 9.5 21 12l-2.5 2.5M3 12 1.5 10.5M3 12l-1.5 1.5M5 12 3.5 10.5M5 12l-1.5 1.5"/></g>',
-    escudo: '<path d="M12 3 19 5.5V11c0 4.5-3 8-7 10-4-2-7-5.5-7-10V5.5z"/><path d="M12 3v18M5.3 10.5h13.4"/>',
-    armadura: '<path d="M8 3.5 5 5 3.5 9 6 10.5V19c3.5 2 8.5 2 12 0v-8.5L20.5 9 19 5l-3-1.5c-1 1.5-2.4 2.2-4 2.2S9 5 8 3.5z"/><path d="M12 9v10.5"/>',
-    instrumento: '<ellipse cx="12" cy="7" rx="7.5" ry="2.8"/><path d="M4.5 7v9c0 1.6 3.4 2.8 7.5 2.8s7.5-1.2 7.5-2.8V7"/><path d="M4.5 9.5l3.7 6.5 3.8-6.3 3.8 6.3 3.7-6.5"/>',
-    pocion: '<path d="M9.5 3h5M10.5 3v5.5L6 15.5A4 4 0 0 0 9.5 21h5a4 4 0 0 0 3.5-5.5L13.5 8.5V3"/><path d="M7.4 14h9.2"/>',
-    anillo: '<circle cx="12" cy="14.5" r="6"/><path d="M9.5 6 12 3l2.5 3L12 8.5z"/>',
-    pergamino: '<path d="M8 3h11a2 2 0 0 1 0 4h-2v12a2 2 0 0 1-2 2H5a2 2 0 0 1 0-4h2V5a2 2 0 0 1 1-2z"/><path d="M10 10h4M10 13h4"/>',
-    libro: '<path d="M5 5a2 2 0 0 1 2-2h12v15H7a2 2 0 0 0-2 2z"/><path d="M5 20a2 2 0 0 0 2 1h12v-3"/><path d="M9 7.5h6"/>',
-    gema: '<path d="M7 4h10l4 5-9 11L3 9z"/><path d="M3 9h18M9.5 4 12 9l2.5-5M12 9v11"/>',
-    bolsa: '<path d="M9 4h6l-1.5 3c3.5 1.5 6.5 5 6.5 9 0 3-2 5-5 5H9c-3 0-5-2-5-5 0-4 3-7.5 6.5-9z"/><path d="M10.5 7h3"/>',
-    casco: '<path d="M4 16a8 8 0 0 1 16 0v3H4z"/><path d="M12 8v8M4 16h16M9 19v2M15 19v2"/>',
-    amuleto: '<path d="M6 3c0 4 2.5 7 6 8.5C15.5 10 18 7 18 3"/><circle cx="12" cy="16" r="4.5"/><circle cx="12" cy="16" r="1.5"/>',
-    capa: '<path d="M8.5 3h7l1.5 3.5L20 20c-2.6 1.2-5.3.9-8-1-2.7 1.9-5.4 2.2-8 1L7 6.5z"/><path d="M8.5 6.5h7"/>',
-    cinturon: '<rect x="2.5" y="9" width="19" height="6" rx="1.5"/><rect x="9.5" y="7.5" width="5" height="9" rx="1"/><path d="M12 10.5v3"/>',
-    guante: '<path d="M8 21v-4.5l-2.6-3.6a1.5 1.5 0 0 1 2.4-1.8L9 12.5V5.5a1.5 1.5 0 0 1 3 0V10V4.5a1.5 1.5 0 0 1 3 0V10V6a1.5 1.5 0 0 1 3 0v8.5c0 3-1.5 5-3 6.5z"/>',
-    bota: '<path d="M7 3h6v9l5.5 2.3A2.6 2.6 0 0 1 20 16.7V19H5v-6.5z"/><path d="M5 16.5h15M7 6h6"/>',
-  };
+  // Los dibujos están en js/iconos.js (de game-icons.net)
+  const GRUPOS_ICONOS = window.ICONOS_JUEGO || [];
+  const ICONOS = Object.create(null);
+  for (const g of GRUPOS_ICONOS) for (const [id, , d] of g.iconos) ICONOS[id] = d;
+  const ICONOS_ARMA = ((GRUPOS_ICONOS.find((g) => g.grupo === "Armas") || {}).iconos || []).map((x) => x[0]);
+
+  // Icono automático según el nombre: gana la primera regla que encaje
   const REGLAS_ICONO = [
+    [/equipo de trasfondo|\bpaquete\b|\bequipo de\b|mochila|petate/, "mochila"],
+    [/herborist|hierba|planta medicinal/, "hierbas"],
+    [/cuerno.*beber/, "cuerno-beber"],
+    [/agua bendita/, "agua-bendita"],
+    [/simbolo sagrado|relicario/, "simbolo-sagrado"],
+    [/saco de dormir/, "saco-dormir"],
+    [/reloj/, "reloj-arena"],
+    [/escudo redondo|rodela|broquel/, "escudo-redondo"],
     [/escudo/, "escudo"],
-    [/casco|yelmo|sombrero|capucha|corona|diadema|gorro|tiara|mascara/, "casco"],
-    [/amuleto|collar|colgante|medallon|talisman|torque|gargantilla/, "amuleto"],
-    [/\bcapa\b|manto|capote/, "capa"],
+    [/corona|diadema|tiara/, "corona"],
+    [/capucha/, "capucha"],
+    [/mascara|antifaz/, "mascara"],
+    [/sombrero|gorro/, "sombrero"],
+    [/casco|yelmo/, "casco"],
+    [/collar|gargantilla|torque/, "collar"],
+    [/amuleto|colgante|medallon|talisman/, "amuleto"],
+    [/medalla|insignia/, "medallon"],
+    [/\bcapa\b|\bmanto\b|capote/, "capa"],
     [/cinturon|faja|\bcinto\b/, "cinturon"],
-    [/guante|guantelete|brazal|brazalete|manopla/, "guante"],
-    [/\bbotas?\b|zapato|sandalia|grebas|calzado|botin/, "bota"],
-    [/armadura|cota|coraza|peto|placas|camisote|brigantina/, "armadura"],
-    [/tambor|laud|flauta|lira|arpa|instrumento|gaita|violin|tamboril|caramillo/, "instrumento"],
-    [/pocion|elixir|frasco|vial|aceite|antidoto/, "pocion"],
+    [/guantelete|manopla/, "guantelete"],
+    [/guante/, "guante"],
+    [/brazal/, "brazal"],
+    [/sandalia/, "sandalia"],
+    [/\bbotas?\b|zapato|grebas|calzado|botin/, "bota"],
+    [/cota de|camisote/, "cota"],
+    [/armadura (de |ligera de )?(cuero|pieles)|cuero tachonado/, "armadura-cuero"],
+    [/armadura|\bcota\b|coraza|\bpeto\b|placas|brigantina/, "armadura"],
+    [/tunica|\btoga\b|vestimenta|ropaje/, "tunica"],
+    [/\bropas?\b|camisa|disfraz/, "ropa"],
+    [/flauta de pan|caramillo/, "flauta-pan"],
+    [/flauta/, "flauta"],
+    [/\blira\b/, "lira"],
+    [/\barpa\b/, "arpa"],
+    [/guitarra/, "guitarra"],
+    [/laud/, "laud"],
+    [/violin|\bviola\b/, "violin"],
+    [/gaita/, "gaita"],
+    [/\bcuerno\b/, "cuerno"],
+    [/tambor|instrumento/, "instrumento"],
+    [/pocion.*(curacion|vida)/, "pocion-curacion"],
+    [/veneno|antidoto/, "veneno"],
+    [/pocion|elixir|brebaje/, "pocion"],
+    [/alquimi|acido/, "matraz"],
+    [/frasco|vial|aceite|perfume/, "vial"],
     [/anillo|sortija/, "anillo"],
-    [/pergamino|mapa|carta|documento/, "pergamino"],
-    [/libro|grimorio|tomo|diario/, "libro"],
+    [/libro de conjuros|grimorio/, "libro-conjuros"],
+    [/diario|cuaderno/, "diario"],
+    [/\blibro\b|\btomo\b/, "libro"],
+    [/\bmapa\b/, "mapa"],
+    [/pergamino/, "pergamino"],
+    [/\bcarta\b|documento/, "pergamino-atado"],
+    [/\btinta\b|caligraf/, "escritura"],
+    [/hacha de mano|hachuela/, "hachuela"],
     [/hacha/, "hacha"],
-    [/\barco\b|ballesta|flecha|virote/, "arco"],
-    [/gema|diamante|rubi|zafiro|esmeralda|perla|joya|lingote/, "gema"],
-    [/espada|daga|estoque|espadon|hoja|cimitarra|clava|maza|martillo|lanza|\barma\b|baston|tridente|mangual|alabarda|garrote|jabalina|pica/, "espada"],
+    [/trabuco|escopeta/, "trabuco"],
+    [/mosquete|arcabuz|fusil|\brifle/, "mosquete"],
+    [/pistola|revolver/, "revolver"],
+    [/ballesta|virote/, "ballesta"],
+    [/carcaj|aljaba/, "carcaj"],
+    [/\barco\b/, "arco"],
+    [/flecha/, "flecha"],
+    [/dardo/, "dardo"],
+    [/\bhonda\b/, "honda"],
+    [/shuriken/, "shuriken"],
+    [/espadon|mandoble/, "espadon"],
+    [/estoque|florete/, "estoque"],
+    [/cimitarra|sable/, "cimitarra"],
+    [/\bdagas?\b|pu.al/, "daga"],
+    [/cuchillo|navaja|kukri/, "cuchillo"],
+    [/alabarda|guja|\bpica\b/, "alabarda"],
+    [/tridente/, "tridente"],
+    [/lanza|jabalina|azagaya/, "lanza"],
+    [/mangual|lucero/, "mangual"],
+    [/\bmaza\b/, "maza"],
+    [/martillo de guerra|gran martillo|martillo ligero|\bmaul\b/, "martillo-guerra"],
+    [/martillo/, "martillo"],
+    [/pico de guerra/, "pico-guerra"],
+    [/\bclava\b|garrote|porra/, "garrote"],
+    [/guadana/, "guadana"],
+    [/\bhoz\b/, "hoz"],
+    [/latigo/, "latigo"],
+    [/baculo|baston (de|del|magico)/, "baston-magico"],
+    [/baston|\bvara\b/, "baston"],
+    [/varita/, "varita"],
+    [/cetro/, "cetro"],
+    [/espada|\bhoja\b/, "espada"],
+    [/\borbe\b|bola de cristal/, "orbe"],
+    [/perla/, "perla"],
+    [/cristal/, "cristal"],
+    [/gema|diamante|rubi\b|zafiro|esmeralda|\bjoya/, "gema"],
+    [/\brunas?\b/, "runa"],
+    [/rosario/, "rosario"],
+    [/pluma/, "pluma"],
+    [/calavera|craneo/, "calavera"],
+    [/hueso/, "hueso"],
+    [/moneda|lingote/, "monedas"],
+    [/mortero/, "mortero"],
+    [/\bsetas?\b|hongo/, "seta"],
+    [/racion|comida|carne|queso/, "comida"],
+    [/\bpan\b/, "pan"],
+    [/manzana|fruta/, "manzana"],
+    [/cantimplora|odre/, "cantimplora"],
+    [/cerveza|hidromiel|\bjarra\b/, "jarra"],
+    [/\bvino\b|licor/, "vino"],
+    [/venda|sanador/, "vendas"],
+    [/cuerda|soga/, "cuerda"],
+    [/antorcha/, "antorcha"],
+    [/farol|linterna|lampara/, "farol"],
+    [/\bvelas?\b/, "vela"],
+    [/tienda/, "tienda"],
+    [/manta/, "manta"],
+    [/yesquero|pedernal/, "yesquero"],
+    [/palanca|palanqueta/, "palanca"],
+    [/garfio|gancho/, "garfio"],
+    [/trampa|abrojo/, "trampa"],
+    [/bomba|polvora|granada/, "bomba"],
+    [/ganzua|ladron/, "ganzuas"],
+    [/\bllaves?\b/, "llave"],
+    [/candado|cerradura/, "candado"],
+    [/brujula/, "brujula"],
+    [/catalejo/, "catalejo"],
+    [/pescar?\b/, "pesca"],
+    [/\bred\b/, "red"],
+    [/espejo/, "espejo"],
+    [/campana/, "campana"],
+    [/silla de montar/, "silla-montar"],
+    [/cocin|\bolla\b/, "olla"],
+    [/caldero/, "caldero"],
+    [/pintor|pincel/, "pincel"],
+    [/costur|\baguja/, "aguja"],
+    [/herrer|yunque/, "yunque"],
+    [/carpinter|\bsierra\b/, "sierra"],
+    [/miner|\bpico\b/, "pico"],
+    [/\bpala\b/, "pala"],
+    [/\bdados?\b/, "dados"],
+    [/naipe|baraja|\bcartas\b/, "cartas"],
+    [/herramienta|\butiles\b/, "herramientas"],
+    [/cofre|\bcaja\b/, "cofre"],
+    [/\barma\b/, "espada"],
   ];
 
-  function iconoDe(o) {
-    if (o.icono) return o.icono;
-    const t = normalizar([o.nombre, ...(o.etiquetas || [])].join(" "));
-    for (const [re, nombre] of REGLAS_ICONO) if (re.test(t)) return nombre;
+  /** Icono que le toca por el nombre (o, si no dice nada, por las etiquetas). */
+  function iconoAuto(o) {
+    for (const t of [normalizar(o.nombre), normalizar((o.etiquetas || []).join(" "))])
+      for (const [re, id] of REGLAS_ICONO) if (re.test(t)) return id;
     return "bolsa";
   }
+  const iconoDe = (o) => o.icono || iconoAuto(o);
 
   const svgIcono = (ic) =>
-    `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONOS[ic]}</svg>`;
+    `<svg viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><path d="${ICONOS[ic] || ICONOS.bolsa || ""}"/></svg>`;
   function htmlIcono(o) {
-    const ic = iconoDe(o);
-    return ICONOS[ic] ? svgIcono(ic) : `<img src="${esc(ic)}" alt="">`;
+    const ic = String(iconoDe(o));
+    return !ICONOS[ic] && /[./:]/.test(ic) ? `<img src="${esc(ic)}" alt="">` : svgIcono(ic);
   }
 
   /* ---------- Equipo: huecos del cuerpo ---------- */
@@ -393,7 +503,7 @@
     [/armadura|cota|coraza|peto|placas|camisote|brigantina|tunica|ropaje|vestimenta/, "torso"],
   ];
   const ES_ARMA = /espada|daga|estoque|espadon|\bhoja\b|cimitarra|clava|maza|martillo|lanza|\barma\b|baston|tridente|mangual|alabarda|garrote|jabalina|pica|hacha|\barco\b|ballesta|dardo|honda|latigo|guadana|sable|kukri/;
-  const ES_SECUNDARIA = /antorcha|orbe|simbolo sagrado|foco|varita|tambor|laud|flauta|lira|arpa|instrumento|linterna|lampara/;
+  const ES_SECUNDARIA = /antorcha|orbe|simbolo sagrado|foco|varita|tambor|laud|guitarra|flauta|lira|arpa|instrumento|linterna|lampara/;
   const textoDe = (o) => normalizar([o.nombre, ...(o.etiquetas || [])].join(" "));
 
   function estaEquipado(o) {
@@ -422,7 +532,7 @@
       const regla = REGLAS_RANURA.find(([re]) => re.test(textoDe(objetos[i])));
       if (regla && libre(regla[1])) poner(i, regla[1]); else resto.push(i);
     }
-    const esArma = (o) => ES_ARMA.test(textoDe(o)) || ["espada", "hacha", "arco"].includes(iconoDe(o));
+    const esArma = (o) => ES_ARMA.test(textoDe(o)) || ICONOS_ARMA.includes(iconoDe(o));
     const sobran = [];
     for (const i of resto.filter((i) => esArma(objetos[i]))) {
       if (libre("mano1")) poner(i, "mano1"); else if (libre("mano2")) poner(i, "mano2"); else sobran.push(i);
@@ -525,6 +635,7 @@
           <div class="inv-cuerpo"></div>
         </section>
         ${pj.notas ? `<section class="notas"><h2>${esc(pj.tituloNotas || "Notas")}</h2><div>${md(pj.notas)}</div></section>` : ""}
+        <div class="creditos">Iconos de Lorc, Delapouite y <a href="https://game-icons.net/about.html#authors" target="_blank" rel="noopener">otros</a> · <a href="https://game-icons.net" target="_blank" rel="noopener">game-icons.net</a> · <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a></div>
         <div class="firma">Inspirado por SMC98 (Sumiso Masivamente guapo más que Capaz)</div>
       </div>
       <div class="ficha-capa ficha-adornos delante">${adornosDelante}</div>
@@ -731,7 +842,7 @@
     cargarPersonaje, cargarTema, cargarTemaSeguro, renderFicha, combinarTema,
     cargarFuente, copiar, esc, md, normalizar, htmlAdorno, cssFondo, pilaFuente,
     ADORNOS: Object.keys(ADORNOS),
-    ICONOS: Object.keys(ICONOS),
+    GRUPOS_ICONOS, htmlIcono, iconoAuto,
     POSICIONES: Object.keys(POSICIONES),
     RANURAS: RANURAS.map(([id, n]) => [id, n]),
     RAREZAS: Object.values(RAREZAS).map((r) => r[0]),
